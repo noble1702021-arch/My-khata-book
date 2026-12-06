@@ -522,7 +522,7 @@
 
   <div class="container">
     
-    <!-- BLOCK 1: SALES WITH AUTO-FILL PHONE/ADDRESS & DIRECT NAME EDIT -->
+    <!-- BLOCK 1: SALES -->
     <section id="tab-sale" class="tab-content active">
       <div class="card card-sale-theme">
         <div class="card-title">
@@ -636,7 +636,7 @@
       </div>
     </section>
 
-    <!-- BLOCK 2: PURCHASE WITH AUTO-FILL PHONE -->
+    <!-- BLOCK 2: PURCHASE -->
     <section id="tab-purchase" class="tab-content">
       <div class="card card-purchase-theme">
         <div class="card-title">
@@ -826,7 +826,7 @@
           <button class="btn btn-outline btn-sm" onclick="exportToCSV('stock')">📥 Stock Export</button>
         </div>
         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
-          ℹ️ ਰੰਗਾਂ ਮੁਤਾਬਕ ਸਟੋਕ (Red, Grey, White, Black) ਵੇਖਣ ਲਈ ਕਿਸੇ ਵੀ ਆਈਟਮ ਦੇ ਨਾਮ 'ਤੇ ਕਲਿੱਕ ਕਰੋ। ਵਾਪਸ ਆਇਆ ਮਾਲ ਜੁੜਦਾ ਹੈ ਅਤੇ ਵੇਚਿਆ ਗਿਆ ਸੀਮੈਂਟ ਸਟੋਕ ਵਿੱਚੋਂ ਘਟਦਾ ਹੈ।
+          ℹ️ ਰੰਗਾਂ ਮੁਤਾਬਕ ਬਣਿਆ, ਵਿਕਿਆ ਅਤੇ ਬਾਕੀ ਸਟੋਕ ਵੇਖਣ ਲਈ ਕਿਸੇ ਵੀ ਆਈਟਮ ਦੇ ਨਾਮ 'ਤੇ ਕਲਿੱਕ ਕਰੋ।
         </p>
         <div class="table-responsive">
           <table id="stockTable">
@@ -1079,13 +1079,37 @@
         </div>
       </div>
 
+      <!-- 3. LOADING & UNLOADING LEDGER WITH DATE RANGE FILTER & TOTAL PAYMENT -->
       <div class="card" style="border-top: 4px solid var(--warning);">
         <div class="card-title">
-          <span>3. ਲੇਬਰ ਲੋਡਿੰਗ & ਅਨਲੋਡਿੰਗ ਰਿਕਾਰਡ (ਅੱਜ ਦਾ ਦਿਨ)</span>
+          <span>3. ਲੇਬਰ ਲੋਡਿੰਗ & ਅਨਲੋਡਿੰਗ ਰਿਕਾਰਡ (ਤਾਰੀਖ ਅਨੁਸਾਰ ਹਿਸਾਬ)</span>
         </div>
-        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
-          ℹ️ ਇਹ ਪੇਮੈਂਟ ਉੱਪਰ 2 ਨੰਬਰ ਵਾਲੀ "ਕੁੱਲ ਬਣੀ ਮਜ਼ਦੂਰੀ" ਵਿੱਚ ਆਟੋਮੈਟਿਕ ਸ਼ਾਮਲ ਹੋ ਚੁੱਕੀ ਹੈ।
-        </p>
+
+        <!-- Date Filter Bar for Loading/Unloading -->
+        <div style="background:#fffbeb; border:1.5px solid #fde047; border-radius:10px; padding:12px; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <strong style="color:#854d0e; font-size:0.92rem;" id="loadingRangeLabel">ਸਾਰਾ ਲੋਡਿੰਗ/ਅਨਲੋਡਿੰਗ ਰਿਕਾਰਡ</strong>
+              <small style="display:block; color:#a16207; font-size:0.78rem;">ਖਾਸ ਤਾਰੀਖਾਂ ਦਾ ਹਿਸਾਬ ਵੇਖਣ ਲਈ 'ਤੋਂ' ਅਤੇ 'ਤੱਕ' ਤਾਰੀਖ ਚੁਣੋ:</small>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div class="form-group" style="gap:2px;">
+                <label style="font-size:0.75rem;">ਤੋਂ (From):</label>
+                <input type="date" id="loadingFilterFrom" onchange="renderLoadingUnloadingLedger()" style="padding:5px 8px; font-size:0.85rem;">
+              </div>
+              <div class="form-group" style="gap:2px;">
+                <label style="font-size:0.75rem;">ਤੱਕ (To):</label>
+                <input type="date" id="loadingFilterTo" onchange="renderLoadingUnloadingLedger()" style="padding:5px 8px; font-size:0.85rem;">
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" style="margin-top:16px;" onclick="resetLoadingFilter()">🔄 ਸਾਰਾ ਰਿਕਾਰਡ</button>
+            </div>
+          </div>
+
+          <div style="margin-top:10px; padding-top:8px; border-top:1px dashed #facc15; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:0.88rem; font-weight:700; color:#854d0e;">ਚੁਣੀ ਮਿਆਦ ਦੀਆਂ ਕੁੱਲ ਐਂਟਰੀਆਂ: <strong id="loadingFilteredCount">0</strong></span>
+            <span style="font-size:1.05rem; font-weight:800; color:var(--danger);">ਕੁੱਲ ਲੋਡਿੰਗ/ਅਨਲੋਡਿੰਗ ਪੇਮੈਂਟ: <strong id="loadingFilteredTotalPay">₹0.00</strong></span>
+          </div>
+        </div>
 
         <div class="table-responsive">
           <table id="loadingUnloadingTable">
@@ -1097,25 +1121,7 @@
                 <th>ਵੇਰਵਾ</th>
               </tr>
             </thead>
-            <tbody id="loadingTodayBody"></tbody>
-          </table>
-        </div>
-
-        <button type="button" class="slide-toggle-btn" id="toggleLoadingPastBtn" onclick="togglePastRecords('loadingPastContainer', 'toggleLoadingPastBtn')">
-          ▼ ਪੁਰਾਣੀ ਲੋਡਿੰਗ/ਅਨਲੋਡਿੰਗ ਵੇਖੋ (Past Loading Entries)
-        </button>
-
-        <div id="loadingPastContainer" style="display:none;" class="table-responsive">
-          <table style="margin-top:8px;">
-            <thead>
-              <tr>
-                <th>ਤਾਰੀਖ</th>
-                <th>ਕਲਾਇੰਟ ਦਾ ਨਾਮ</th>
-                <th>ਕੁੱਲ ਲੇਬਰ ਪੇਮੈਂਟ (₹)</th>
-                <th>ਵੇਰਵਾ</th>
-              </tr>
-            </thead>
-            <tbody id="loadingPastBody"></tbody>
+            <tbody id="loadingFilteredBody"></tbody>
           </table>
         </div>
       </div>
@@ -1157,7 +1163,7 @@
     </div>
   </div>
 
-  <!-- MULTI-ITEM STAGED DISPATCH MODAL -->
+  <!-- MULTI-ITEM STAGED DISPATCH MODAL (ALLOWS 0 WHEN QUEUE HAS ITEMS) -->
   <div class="modal" id="dispatchModal">
     <div class="modal-box" style="max-width: 740px;">
       <div class="modal-header">
@@ -1168,7 +1174,7 @@
         <button class="close-modal" onclick="closeDispatchModal()">×</button>
       </div>
 
-      <form onsubmit="handleStagedDispatchSubmit(event)">
+      <form onsubmit="handleStagedDispatchSubmit(event)" novalidate>
         <div class="horizontal-row" style="margin-bottom:10px;">
           <div class="form-group" style="flex:1;">
             <label>ਮਾਲ ਭੇਜਣ ਦੀ ਤਾਰੀਖ (Dispatch Date)</label>
@@ -1192,7 +1198,7 @@
             </div>
             <div class="form-group" style="flex:0.9; min-width:105px;">
               <label>ਭੇਜਣੇ (Qty)</label>
-              <input type="number" id="dispatchSelectedQty" min="1" value="0" placeholder="0">
+              <input type="number" id="dispatchSelectedQty" min="0" value="0" placeholder="0">
             </div>
             <div class="form-group" style="flex:0.8; min-width:95px;">
               <label>ਬਾਕੀ ਪਈ</label>
@@ -1280,13 +1286,13 @@
     </div>
   </div>
 
-  <!-- POPUP MODAL: STOCK COLOR BREAKDOWN -->
+  <!-- POPUP MODAL: STOCK COLOR BREAKDOWN (SHOWS MADE, SOLD & PENDING PER COLOR) -->
   <div class="modal" id="stockColorModal">
     <div class="modal-box">
       <div class="modal-header">
         <div>
           <h3 style="font-size:1.25rem; font-weight:800; color:var(--primary);" id="scModalTitle">ਆਈਟਮ ਸਟੋਕ ਵੇਰਵਾ</h3>
-          <small style="color:var(--text-muted); font-size:0.85rem;">ਰੰਗਾਂ (Colors) ਮੁਤਾਬਕ ਉਤਪਾਦਨ ਅਤੇ ਮੌਜੂਦਾ ਸਟੋਕ</small>
+          <small style="color:var(--text-muted); font-size:0.85rem;">ਰੰਗਾਂ (Colors) ਮੁਤਾਬਕ ਬਣਿਆ, ਵਿਕਿਆ ਅਤੇ ਬਾਕੀ ਬਚਿਆ ਸਟੋਕ</small>
         </div>
         <button class="close-modal" onclick="closeStockColorModal()">×</button>
       </div>
@@ -1296,7 +1302,9 @@
           <thead>
             <tr>
               <th>ਰੰਗ (Color)</th>
-              <th>ਬਣਿਆ ਮਾਲ (Made Pieces)</th>
+              <th>ਬਣਿਆ ਮਾਲ (+)</th>
+              <th>ਵਿਕਿਆ ਮਾਲ (-)</th>
+              <th>ਬਾਕੀ ਪੀਸ (Pending)</th>
             </tr>
           </thead>
           <tbody id="scModalBody"></tbody>
@@ -1391,7 +1399,7 @@
     </div>
   </div>
 
-  <!-- POPUP MODAL: CLIENT DEDICATED PAGE WITH DIRECT NAME RENAME PENCIL -->
+  <!-- POPUP MODAL: CLIENT DEDICATED PAGE -->
   <div class="modal" id="clientQuickModal">
     <div class="modal-box" style="max-width: 820px;">
       <div class="modal-header">
@@ -1767,13 +1775,11 @@
       return `${year}-${month}-${day}`;
     }
 
-    // AUTO-FILL PHONE & ADDRESS WHEN EXISTING CLIENT/SUPPLIER NAME IS TYPED OR SELECTED
     function autoFillClientInfo(mode) {
       if (mode === 'sale') {
         const nameVal = (document.getElementById('saleClient').value || '').trim().toLowerCase();
         if (!nameVal) return;
 
-        // 1. Check previous sales first (to get both phone and address)
         const matchingSales = sales.filter(s => (s.client || '').trim().toLowerCase() === nameVal);
         let foundPhone = '';
         let foundAddress = '';
@@ -1783,7 +1789,6 @@
           if (s.address && !foundAddress) foundAddress = s.address;
         });
 
-        // 2. Fallback to parties directory or purchases
         if (!foundPhone) {
           const pMatch = parties.find(p => (p.name || '').trim().toLowerCase() === nameVal && p.phone);
           if (pMatch) foundPhone = pMatch.phone;
@@ -1816,7 +1821,6 @@
       }
     }
 
-    // RENAME CLIENT ACROSS ALL SALES, RETURNS & SAVED PARTIES
     function promptRenameClient(oldName) {
       if (!oldName) return;
       const newNameInput = prompt(`"${oldName}" ਦਾ ਨਵਾਂ ਨਾਮ ਲਿਖੋ:`, oldName);
@@ -1827,7 +1831,6 @@
 
       const oldLower = oldName.trim().toLowerCase();
 
-      // 1. Update all sales entries for this client
       sales.forEach(s => {
         if ((s.client || '').trim().toLowerCase() === oldLower) {
           s.client = newName;
@@ -1835,7 +1838,6 @@
         }
       });
 
-      // 2. Update all sales returns entries for this client
       salesReturns.forEach(r => {
         if ((r.client || '').trim().toLowerCase() === oldLower) {
           r.client = newName;
@@ -1843,7 +1845,6 @@
         }
       });
 
-      // 3. Update saved parties list
       let partiesChanged = false;
       parties.forEach(p => {
         if ((p.name || '').trim().toLowerCase() === oldLower) {
@@ -1912,6 +1913,12 @@
       document.getElementById('labourCycleFrom').value = range.from;
       document.getElementById('labourCycleTo').value = range.to;
       renderLabourPayoutLedger();
+    }
+
+    function resetLoadingFilter() {
+      document.getElementById('loadingFilterFrom').value = '';
+      document.getElementById('loadingFilterTo').value = '';
+      renderLoadingUnloadingLedger();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -3368,7 +3375,6 @@
       window.open(`https://wa.me/${num}?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
-    // RENDER SALES LIST WITH PENCIL ICON BESIDE EVERY CLIENT NAME
     function renderSales() {
       const tbody = document.querySelector('#salesTable tbody');
       if (sales.length === 0) {
@@ -3969,6 +3975,7 @@
       document.getElementById('labourDetailModal').classList.remove('show');
     }
 
+    // STOCK COLOR BREAKDOWN: SHOWS MADE (+), SOLD/DISPATCHED (-) & PENDING PER COLOR
     function openStockColorModal(itemName) {
       const isCement = itemName.includes("ਸੀਮੈਂਟ") || itemName.includes("Cement");
       if (isCement) {
@@ -3978,7 +3985,15 @@
 
       document.getElementById('scModalTitle').textContent = `${itemName} - ਸਟੋਕ ਰੰਗਾਂ ਮੁਤਾਬਕ`;
 
-      const colorMap = {
+      const madeColorMap = {
+        'Grey': 0,
+        'Red': 0,
+        'Black': 0,
+        'White': 0,
+        'Other': 0
+      };
+
+      const soldColorMap = {
         'Grey': 0,
         'Red': 0,
         'Black': 0,
@@ -3995,7 +4010,7 @@
             if ((it.item || '').trim().toLowerCase() === itemName.trim().toLowerCase()) {
               const q = Number(it.qty) || 0;
               const c = it.color || 'Grey';
-              colorMap[c] = (colorMap[c] || 0) + q;
+              madeColorMap[c] = (madeColorMap[c] || 0) + q;
               totalMade += q;
             }
           });
@@ -4006,7 +4021,7 @@
         if (r.type === 'item_return' && (r.item || '').trim().toLowerCase() === itemName.trim().toLowerCase()) {
           const q = Number(r.qty) || 0;
           const c = r.color || 'Grey';
-          colorMap[c] = (colorMap[c] || 0) + q;
+          madeColorMap[c] = (madeColorMap[c] || 0) + q;
           totalMade += q;
         }
       });
@@ -4014,8 +4029,11 @@
       sales.forEach(s => {
         if (s.dispatches && s.dispatches.length > 0) {
           s.dispatches.forEach(d => {
-            if ((d.item || '').toLowerCase() === itemName.toLowerCase()) {
-              totalDispatched += (Number(d.qty) || 0);
+            if ((d.item || '').trim().toLowerCase() === itemName.trim().toLowerCase()) {
+              const q = Number(d.qty) || 0;
+              const c = d.color || 'Grey';
+              soldColorMap[c] = (soldColorMap[c] || 0) + q;
+              totalDispatched += q;
             }
           });
         }
@@ -4030,12 +4048,19 @@
         { key: 'Other', label: '🎨 ਅਦਰ (Other)' }
       ];
 
-      tbody.innerHTML = colors.map(c => `
-        <tr>
-          <td><strong>${c.label}</strong></td>
-          <td style="color:var(--primary); font-weight:700;">${(colorMap[c.key] || 0).toLocaleString('en-IN')} ਪੀਸ</td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = colors.map(c => {
+        const made = madeColorMap[c.key] || 0;
+        const sold = soldColorMap[c.key] || 0;
+        const pending = made - sold;
+        return `
+          <tr>
+            <td><strong>${c.label}</strong></td>
+            <td style="color:var(--primary); font-weight:700;">${made.toLocaleString('en-IN')} ਪੀਸ</td>
+            <td style="color:var(--danger); font-weight:700;">${sold.toLocaleString('en-IN')} ਪੀਸ</td>
+            <td><span class="badge ${pending < 0 ? 'badge-pending' : 'badge-stock'}">${pending.toLocaleString('en-IN')} ਪੀਸ ਬਾਕੀ</span></td>
+          </tr>
+        `;
+      }).join('');
 
       document.getElementById('scTotalMade').textContent = `${totalMade.toLocaleString('en-IN')} ਪੀਸ`;
       document.getElementById('scTotalDispatched').textContent = `${totalDispatched.toLocaleString('en-IN')} ਪੀਸ`;
@@ -4048,12 +4073,14 @@
       document.getElementById('stockColorModal').classList.remove('show');
     }
 
+    // LOADING & UNLOADING LEDGER WITH DATE RANGE FILTER & TOTAL PAYMENT
     function renderLoadingUnloadingLedger() {
-      const today = getTodayString();
-      const todayBody = document.getElementById('loadingTodayBody');
-      const pastBody = document.getElementById('loadingPastBody');
+      const tbody = document.getElementById('loadingFilteredBody');
+      if (!tbody) return;
 
-      let grandLoadingWage = 0;
+      const fromDate = document.getElementById('loadingFilterFrom').value;
+      const toDate = document.getElementById('loadingFilterTo').value;
+
       const allRows = [];
 
       sales.forEach(s => {
@@ -4066,7 +4093,7 @@
               if (d.unloaded) actionsCount += 1;
 
               const cost = (Number(d.qty) || 0) * currentRate * actionsCount;
-              grandLoadingWage += cost;
+              const entryDate = (d.date || s.date || '').trim();
 
               let statusText = [];
               if (d.loaded) statusText.push('📦 Loaded');
@@ -4075,7 +4102,7 @@
               allRows.push({
                 saleId: s.id,
                 dispatchIdx: dIdx,
-                date: d.date || s.date,
+                date: entryDate,
                 client: s.client,
                 item: d.item,
                 qty: d.qty,
@@ -4090,35 +4117,49 @@
         }
       });
 
-      window.cachedLoadingWage = grandLoadingWage;
       window.cachedLoadingRows = allRows;
 
-      const todayRows = allRows.filter(r => (r.date || '').trim() === today);
-      const pastRows = allRows.filter(r => (r.date || '').trim() !== today);
-
-      const renderLoadingRowHtml = (r) => {
-        const globalIdx = allRows.indexOf(r);
-        return `
-          <tr class="clickable-row" onclick="openLoadingDetailModal(${globalIdx})">
-            <td><strong style="color:var(--primary); text-decoration:underline;">📅 ${r.date}</strong></td>
-            <td><strong>${r.client}</strong></td>
-            <td style="color:var(--danger); font-weight:700;">₹${r.cost.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-            <td><button class="btn btn-outline btn-sm">👁️ ਵੇਰਵਾ ਵੇਖੋ</button></td>
-          </tr>
-        `;
-      };
-
-      if (todayRows.length === 0) {
-        todayBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">ਅੱਜ ਕੋਈ ਲੋਡਿੰਗ/ਅਨਲੋਡਿੰਗ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ</td></tr>';
-      } else {
-        todayBody.innerHTML = todayRows.map(renderLoadingRowHtml).join('');
+      let filteredRows = allRows;
+      if (fromDate) {
+        filteredRows = filteredRows.filter(r => r.date >= fromDate);
+      }
+      if (toDate) {
+        filteredRows = filteredRows.filter(r => r.date <= toDate);
       }
 
-      if (pastRows.length === 0) {
-        pastBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">ਕੋਈ ਪੁਰਾਣੀ ਲੋਡਿੰਗ ਐਂਟਰੀ ਨਹੀਂ ਹੈ</td></tr>';
+      filteredRows.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      let filteredTotalPay = 0;
+      filteredRows.forEach(r => filteredTotalPay += r.cost);
+
+      const rangeLabelEl = document.getElementById('loadingRangeLabel');
+      if (fromDate && toDate) {
+        rangeLabelEl.textContent = `ਰਿਕਾਰਡ ਮਿਆਦ: ${fromDate} ਤੋਂ ${toDate} ਤੱਕ`;
+      } else if (fromDate) {
+        rangeLabelEl.textContent = `ਰਿਕਾਰਡ ਮਿਆਦ: ${fromDate} ਤੋਂ ਅੱਗੇ`;
+      } else if (toDate) {
+        rangeLabelEl.textContent = `ਰਿਕਾਰਡ ਮਿਆਦ: ${toDate} ਤੱਕ`;
       } else {
-        pastRows.sort((a, b) => new Date(b.date) - new Date(a.date));
-        pastBody.innerHTML = pastRows.map(renderLoadingRowHtml).join('');
+        rangeLabelEl.textContent = `ਸਾਰਾ ਲੋਡਿੰਗ/ਅਨਲੋਡਿੰਗ ਰਿਕਾਰਡ`;
+      }
+
+      document.getElementById('loadingFilteredCount').textContent = filteredRows.length;
+      document.getElementById('loadingFilteredTotalPay').textContent = `₹${filteredTotalPay.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+
+      if (filteredRows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">ਚੁਣੀ ਹੋਈ ਤਾਰੀਖ ਵਿੱਚ ਕੋਈ ਲੋਡਿੰਗ/ਅਨਲੋਡਿੰਗ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ</td></tr>';
+      } else {
+        tbody.innerHTML = filteredRows.map(r => {
+          const globalIdx = allRows.indexOf(r);
+          return `
+            <tr class="clickable-row" onclick="openLoadingDetailModal(${globalIdx})">
+              <td><strong style="color:var(--primary); text-decoration:underline;">📅 ${r.date}</strong></td>
+              <td><strong>${r.client}</strong></td>
+              <td style="color:var(--danger); font-weight:700;">₹${r.cost.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+              <td><button class="btn btn-outline btn-sm">👁️ ਵੇਰਵਾ ਵੇਖੋ</button></td>
+            </tr>
+          `;
+        }).join('');
       }
     }
 
@@ -4418,7 +4459,7 @@
       `).join('');
     }
 
-    // BLOCK 4: CLIENTS AND PARTIES OVERVIEW WITH RENAME PENCIL
+    // BLOCK 4: CLIENTS AND PARTIES OVERVIEW
     function renderClientList() {
       const query = (document.getElementById('clientSearch').value || '').toLowerCase();
       const map = {};
