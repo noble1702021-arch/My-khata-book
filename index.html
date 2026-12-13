@@ -234,6 +234,8 @@
       color: var(--primary);
       border-bottom: 2px solid #eff6ff;
       padding-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .form-grid {
@@ -363,6 +365,26 @@
     .btn-whatsapp { background: #25d366; color: white; }
     .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 6px; }
     .btn-xs { padding: 2px 6px; font-size: 0.72rem; border-radius: 5px; }
+
+    .history-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .history-pill-btn:hover, .history-pill-btn.active {
+      background: #1e3a8a;
+      color: white;
+      border-color: #1e3a8a;
+    }
 
     .slide-toggle-btn {
       width: 100%;
@@ -522,7 +544,7 @@
 
   <div class="container">
     
-    <!-- BLOCK 1: SALES -->
+    <!-- BLOCK 1: SALES (WITH SEPARATE HISTORY BLOCK FOR CLEARED/ZERO ORDERS) -->
     <section id="tab-sale" class="tab-content active">
       <div class="card card-sale-theme">
         <div class="card-title">
@@ -612,9 +634,13 @@
         </form>
       </div>
 
+      <!-- ACTIVE SALES CARD + SIDE "HISTORY" BUTTON -->
       <div class="card card-sale-theme">
         <div class="card-title">
-          <span>ਗਾਹਕਾਂ ਦੀ ਸੇਲ ਸੂਚੀ (ਖਾਤੇ ਲਈ ਨਾਮ 'ਤੇ ਟੈਪ ਕਰੋ ਜਾਂ ਨਾਮ ਬਦਲਣ ਲਈ ✏️ ਦਬਾਓ)</span>
+          <span>ਗਾਹਕਾਂ ਦੀ ਸੇਲ ਸੂਚੀ (ਚੱਲ ਰਹੇ ਆਰਡਰ ਤੇ ਬਕਾਏ)</span>
+          <button type="button" id="toggleSalesHistoryBtn" class="history-pill-btn" onclick="toggleSalesHistoryPanel()">
+            📜 ਹਿਸਟਰੀ (<span id="clearedClientsCount">0</span>)
+          </button>
         </div>
         <div class="table-responsive">
           <table id="salesTable">
@@ -628,6 +654,34 @@
                 <th>ਕੁੱਲ ਮਿਲੇ</th>
                 <th>ਨੈੱਟ ਬਕਾਇਆ</th>
                 <th>ਐਕਸ਼ਨ & ਡਿਸਪੈਚ</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COLLAPSIBLE HISTORY BLOCK FOR CLEARED / ZERO-BALANCE CLIENTS -->
+      <div class="card" id="salesHistoryCard" style="display:none; border: 1.5px solid #cbd5e1; border-left: 8px solid #475569; background: #f8fafc;">
+        <div class="card-title" style="color: #334155; border-bottom-color: #e2e8f0;">
+          <span>📜 ਕਲੀਅਰ ਹੋ ਚੁੱਕੇ ਗਾਹਕਾਂ ਦੀ ਹਿਸਟਰੀ (ਜਿਨ੍ਹਾਂ ਦਾ ਮਾਲ ਤੇ ਪੇਮੈਂਟ ਪੂਰੀ ਹੋ ਗਈ ਹੈ)</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleSalesHistoryPanel()">ਬੰਦ ਕਰੋ ✖</button>
+        </div>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;">
+          ℹ️ ਕਿਸੇ ਵੀ ਗਾਹਕ ਦਾ ਪੁਰਾਣਾ ਰਿਕਾਰਡ ਵੇਖਣ, ਐਡਿਟ ਕਰਨ ਜਾਂ ਨਵਾਂ ਆਰਡਰ ਪਾਉਣ ਲਈ ਉਸਦੇ ਨਾਮ 'ਤੇ ਕਲਿੱਕ ਕਰੋ (ਨਵਾਂ ਆਰਡਰ ਪਾਉਂਦੇ ਹੀ ਉਹ ਮੁੜ ਉੱਪਰ ਚੱਲ ਰਹੀ ਸੂਚੀ ਵਿੱਚ ਆ ਜਾਵੇਗਾ)।
+        </p>
+        <div class="table-responsive">
+          <table id="salesHistoryTable">
+            <thead>
+              <tr>
+                <th>ਕਲਾਇੰਟ ਦਾ ਨਾਮ</th>
+                <th>ਆਖ਼ਰੀ ਤਾਰੀਖ</th>
+                <th>ਸਮਾਨ ਦਾ ਵੇਰਵਾ</th>
+                <th>ਸਥਿਤੀ</th>
+                <th>ਕੁੱਲ ਰਕਮ</th>
+                <th>ਕੁੱਲ ਮਿਲੇ</th>
+                <th>ਬਕਾਇਆ</th>
+                <th>ਐਕਸ਼ਨ</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -1077,6 +1131,7 @@
         </div>
       </div>
 
+      <!-- 3. LOADING & UNLOADING LEDGER WITH DATE RANGE FILTER & TOTAL PAYMENT -->
       <div class="card" style="border-top: 4px solid var(--warning);">
         <div class="card-title">
           <span>3. ਲੇਬਰ ਲੋਡਿੰਗ & ਅਨਲੋਡਿੰਗ ਰਿਕਾਰਡ (ਤਾਰੀਖ ਅਨੁਸਾਰ ਹਿਸਾਬ)</span>
@@ -1409,7 +1464,6 @@
         <button class="close-modal" onclick="closeSupplierQuickModal()">×</button>
       </div>
 
-      <!-- Financial Totals -->
       <div style="background:#fef2f2; border:1.5px solid #fecaca; border-radius:10px; padding:14px; margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
@@ -1427,7 +1481,6 @@
         </div>
       </div>
 
-      <!-- DIRECT SUPPLIER PAYMENT BLOCK -->
       <div class="card" style="border:1.5px solid #86efac; background:#f0fdf4; margin-bottom:14px; padding:12px;">
         <div style="font-weight:800; color:#166534; font-size:0.95rem; margin-bottom:8px;">
           💵 ਸਪਲਾਇਰ ਨੂੰ ਪੇਮੈਂਟ ਜਮ੍ਹਾਂ / ਅਦਾ ਕਰੋ (ਕੁੱਲ ਬੈਲੈਂਸ ਵਿੱਚੋਂ ਮਾਈਨਸ ਹੋਵੇਗੀ):
@@ -1453,7 +1506,6 @@
         </form>
       </div>
 
-      <!-- SUPPLIER PAYMENT HISTORY TABLE -->
       <div style="background:white; border-radius:10px; padding:12px; border:1.5px solid #bbf7d0; margin-bottom:14px;">
         <strong style="font-size:0.9rem; color:#166534; display:block; margin-bottom:4px;">📋 ਅਦਾ ਕੀਤੀਆਂ ਰਕਮਾਂ ਦਾ ਵੇਰਵਾ (Payment History):</strong>
         <div class="table-responsive" style="margin-top:4px;">
@@ -1471,7 +1523,6 @@
         </div>
       </div>
 
-      <!-- ALL PURCHASE ENTRIES FROM THIS SUPPLIER -->
       <strong style="font-size:0.92rem; color:var(--text); display:block; margin-bottom:6px;">
         ਇਸ ਸਪਲਾਇਰ ਤੋਂ ਖਰੀਦੇ ਗਏ ਸਾਰੇ ਸਮਾਨ ਦਾ ਵੇਰਵਾ:
       </strong>
@@ -1875,6 +1926,20 @@
       const month = String(now.getMonth() + 1).padStart(2, '0');
       const day = String(now.getDate()).padStart(2, '0');
       return `${year}-${month}-${day}`;
+    }
+
+    function toggleSalesHistoryPanel() {
+      const card = document.getElementById('salesHistoryCard');
+      const btn = document.getElementById('toggleSalesHistoryBtn');
+      const isHidden = card.style.display === 'none' || card.style.display === '';
+      card.style.display = isHidden ? 'block' : 'none';
+      if (btn) {
+        if (isHidden) btn.classList.add('active');
+        else btn.classList.remove('active');
+      }
+      if (isHidden) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
 
     function autoFillClientInfo(mode) {
@@ -3170,7 +3235,6 @@
       }).join('');
     }
 
-    // OPEN DEDICATED SUPPLIER LEDGER & PAYMENT MODAL
     function openSupplierQuickModal(supplierName) {
       currentQuickSupplier = supplierName;
       const supPurchases = purchases.filter(p => (p.supplier || '').trim().toLowerCase() === supplierName.trim().toLowerCase());
@@ -3197,7 +3261,6 @@
       document.getElementById('supPayDate').value = getTodayString();
       const safeSup = supplierName.replace(/'/g, "\\'");
 
-      // 1. Render Supplier Payment History
       const payHistoryBody = document.getElementById('sqPaymentsHistoryBody');
       const groupedPays = {};
       supPurchases.forEach(p => {
@@ -3233,7 +3296,6 @@
         `).join('');
       }
 
-      // 2. Render All Purchase Entries from this Supplier
       const tbody = document.getElementById('sqOrdersTableBody');
       if (supPurchases.length === 0) {
         tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">ਕੋਈ ਖਰੀਦ ਐਂਟਰੀ ਨਹੀਂ ਹੈ</td></tr>';
@@ -3892,10 +3954,16 @@
       window.open(`https://wa.me/${num}?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
+    // RENDER SALES: SEPARATES ACTIVE CLIENTS FROM CLEARED/ZERO-BALANCE CLIENTS (HISTORY)
     function renderSales() {
       const tbody = document.querySelector('#salesTable tbody');
+      const historyBody = document.querySelector('#salesHistoryTable tbody');
+      const clearedCountEl = document.getElementById('clearedClientsCount');
+
       if (sales.length === 0) {
         tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">ਕੋਈ ਸੇਲ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ</td></tr>';
+        if (historyBody) historyBody.innerHTML = '<tr><td colspan="8" style="text-align:center;">ਕੋਈ ਕਲੀਅਰ ਹਿਸਟਰੀ ਨਹੀਂ ਹੈ</td></tr>';
+        if (clearedCountEl) clearedCountEl.textContent = '0';
         return;
       }
 
@@ -3946,10 +4014,24 @@
         });
       });
 
-      const clientList = Object.values(clientMap);
-      clientList.sort((a, b) => new Date(b.latestDate) - new Date(a.latestDate));
+      const allClients = Object.values(clientMap).sort((a, b) => new Date(b.latestDate) - new Date(a.latestDate));
 
-      tbody.innerHTML = clientList.map(c => {
+      const activeClients = [];
+      const clearedClients = [];
+
+      allClients.forEach(c => {
+        const allItemsDelivered = c.totalDispatchedQty >= c.totalOrderQty && c.totalOrderQty > 0;
+        const allPaymentCleared = c.totalBalance <= 0;
+        if (allItemsDelivered && allPaymentCleared) {
+          clearedClients.push(c);
+        } else {
+          activeClients.push(c);
+        }
+      });
+
+      if (clearedCountEl) clearedCountEl.textContent = clearedClients.length;
+
+      const buildClientRowHtml = (c) => {
         const itemsSummary = Object.entries(c.itemsCount).map(([label, qty]) => `${label}: ${qty} ਨਗ`).join(', ');
         const isCompleted = c.totalDispatchedQty >= c.totalOrderQty && c.totalOrderQty > 0;
         const safeName = c.client.replace(/'/g, "\\'");
@@ -3983,7 +4065,21 @@
             </td>
           </tr>
         `;
-      }).join('');
+      };
+
+      if (activeClients.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">ਕੋਈ ਪੈਂਡਿੰਗ ਸੇਲ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ (ਸਾਰੇ ਕਲੀਅਰ ਹੋ ਚੁੱਕੇ ਹਨ, ਹਿਸਟਰੀ ਵੇਖੋ)</td></tr>';
+      } else {
+        tbody.innerHTML = activeClients.map(buildClientRowHtml).join('');
+      }
+
+      if (historyBody) {
+        if (clearedClients.length === 0) {
+          historyBody.innerHTML = '<tr><td colspan="8" style="text-align:center;">ਅਜੇ ਕੋਈ ਕਲੀਅਰ ਹੋਇਆ ਗਾਹਕ ਹਿਸਟਰੀ ਵਿੱਚ ਨਹੀਂ ਹੈ</td></tr>';
+        } else {
+          historyBody.innerHTML = clearedClients.map(buildClientRowHtml).join('');
+        }
+      }
     }
 
     function openClientDispatchModal(clientName, preselectSaleId = null) {
